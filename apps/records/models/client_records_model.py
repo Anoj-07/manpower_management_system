@@ -1,0 +1,27 @@
+from django.db import models
+from apps.config.models.common_models import CommonBase
+
+
+class ClientModel(CommonBase):
+    name = models.CharField(max_length=100)
+    phone_number = models.CharField(max_length=15)
+    going_country = models.ForeignKey(
+        "address_book.Country",
+        on_delete=models.PROTECT,
+        name="client",
+        help_text="country name in which he/she going",
+    )
+    passport_number = models.CharField(max_length=20)
+    nid_number = models.CharField(max_length=30)
+    citizenship_number = models.CharField(max_length=30)
+    address = models.CharField(max_length=200)
+    profession_going = models.CharField(
+        max_length=200, help_text="In which profession he/she going for"
+    )
+    depature_date = models.DateField()
+    tenure_date = models.DateField(
+        null=True, help_text="visa or working permit valid end date"
+    )
+
+    class Meta:
+        db_table = "client_records"
