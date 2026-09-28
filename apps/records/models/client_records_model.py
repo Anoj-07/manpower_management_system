@@ -4,6 +4,7 @@ from apps.config.models.common_models import CommonBase
 
 class ClientModel(CommonBase):
     """Clients records who are going for jobs"""
+
     name = models.CharField(max_length=100)
     phone_number = models.CharField(max_length=15)
     going_country = models.ForeignKey(

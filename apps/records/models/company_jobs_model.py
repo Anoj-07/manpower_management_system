@@ -4,6 +4,7 @@ from apps.config.models.common_models import CommonBase
 
 class CompanyJob(CommonBase):
     """Jobs that are availabe for apply"""
+
     company = models.ForeignKey(
         "address_book.Company", on_delete=models.CASCADE, related_name="jobs"
     )
