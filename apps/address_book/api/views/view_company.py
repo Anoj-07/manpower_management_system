@@ -6,12 +6,11 @@ from apps.address_book.api.serializers.serializer_company import (
     CompanySerializer,
 )
 
-import pyinstrument
 
 class CompanyApiView(BaseApiView):
     def get(self, request):
         try:
-            qs = Company.objects.select_related('country').filter(is_delete=False)
+            qs = Company.objects.select_related("country").filter(is_delete=False)
             serializer = CompanyReadOnlySerializer(qs, many=True)
             return ApiResponse.success_response(
                 data=serializer.data,
@@ -63,7 +62,7 @@ class CompanyDetailApiView(BaseApiView):
                 instance = serializer.save()
                 data = CompanyReadOnlySerializer(instance)
                 return ApiResponse.success_response(
-                    data=data.data, message="Company Updated Sucessfully"
+                    data=data.data, message="Company Updated Successfully"
                 )
 
             return ApiResponse.error_response(error=serializer.errors)
@@ -76,7 +75,7 @@ class CompanyDetailApiView(BaseApiView):
             qs = Company.objects.filter(is_delete=False, reference_id=pk).first()
             qs.is_delete = True
             qs.save()
-            return ApiResponse.success_response(message="Company deleted Sucessfully")
+            return ApiResponse.success_response(message="Company deleted Successfully")
 
         except Exception as exc:
             return ApiResponse.internal_server_error(error=str(exc))

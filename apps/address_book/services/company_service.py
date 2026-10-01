@@ -20,9 +20,7 @@ def validate_company_unique(name, country, instance=None):
 
     # During UPDATE, exclude the current company
     if instance:
-        queryset = queryset.exclude(
-            pk=instance.pk
-        )
+        queryset = queryset.exclude(pk=instance.pk)
 
     if queryset.exists():
         raise CustomAPIException(
