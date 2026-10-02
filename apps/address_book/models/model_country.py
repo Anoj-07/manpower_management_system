@@ -29,5 +29,8 @@ class Country(CommonBase):
 
     is_active = models.BooleanField(default=True)
 
+    def __str__(self):
+        return self.name
+
     class Meta:
         db_table = "country"

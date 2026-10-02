@@ -11,5 +11,8 @@ class Company(CommonBase):
         on_delete=models.PROTECT,
     )
 
+    def __str__(self):
+        return self.name
+
     class Meta:
         db_table = "companies"

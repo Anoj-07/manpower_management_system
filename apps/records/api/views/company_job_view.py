@@ -1,3 +1,5 @@
+from decimal import Decimal
+from django.db.models import Avg, Max, Min
 from apps.config.common.permission import BaseApiView
 from apps.config.common.response import ApiResponse
 from apps.config.common.pagination import paginate_response
@@ -20,12 +22,26 @@ class CompanyJobApiView(BaseApiView):
             )
             if search:
                 qs = qs.filter(job_title__icontains=search)
-            return paginate_response(
+
+            stats = qs.aggregate(
+                average_salary=Avg("salary"),
+                highest_salary=Max("salary"),
+                lowest_salary=Min("salary"),
+                highest_vacancies=Max("vacancies"),
+                lowest_vacancies=Min("vacancies"),
+            )
+
+            response = paginate_response(
                 request=request,
                 queryset=qs,
                 serializer_class=CompanyJobReadOnlySerializer,
                 total_fields=["vacancies"],
             )
+            response.data["meta_data"]["stats"] = {
+                k: str(v) if isinstance(v, Decimal) else (v or 0)
+                for k, v in stats.items()
+            }
+            return response
 
         except Exception as exc:
             return ApiResponse.internal_server_error(str(exc))
@@ -46,6 +62,9 @@ class CompanyJobApiView(BaseApiView):
 
         except Exception as exc:
             return ApiResponse.internal_server_error(str(exc))
+
+
+from django.db.models import Avg, Max, Min
 
 
 class CompanyJobDetailApiView(BaseApiView):

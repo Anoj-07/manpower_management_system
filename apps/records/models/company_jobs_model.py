@@ -13,5 +13,8 @@ class CompanyJob(CommonBase):
     vacancies = models.PositiveIntegerField(default=1)
     description = models.TextField(blank=True)
 
+    def __str__(self):
+        return self.job_title
+
     class Meta:
         db_table = "company_jobs"

@@ -1,4 +1,4 @@
-from rawal_int_manpower.settings.base_settings import *
+from rawal_int_manpower.settings.unfold_setting import *
 
 from decouple import config
 

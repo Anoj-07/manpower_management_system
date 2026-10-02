@@ -28,5 +28,8 @@ class ClientModel(CommonBase):
         null=True, help_text="visa or working permit valid end date"
     )
 
+    def __str__(self):
+        return self.name
+
     class Meta:
         db_table = "client_records"

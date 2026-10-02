@@ -19,6 +19,6 @@ from django.contrib import admin
 from django.urls import path, include
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
+    path("management-portal/staff-records/", admin.site.urls),
     path("v1/api/apps/", include("apps.urls")),
 ]

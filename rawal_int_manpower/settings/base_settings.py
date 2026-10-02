@@ -31,6 +31,9 @@ ALLOWED_HOSTS = []
 # Application definition
 
 DJANGO_APPS = [
+    "unfold",
+    "unfold.contrib.filters",  # optional, nicer filters
+    "unfold.contrib.forms",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
