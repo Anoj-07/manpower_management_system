@@ -1,13 +1,16 @@
 from rest_framework.views import APIView
 from rest_framework import status
-
+from apps.config.common.permission import BaseApiView
 from apps.config.common.response import ApiResponse
 from website_contents.api.serializers.home_serializer import HomeWriteSerializer, HomeReadSerializer
 from website_contents.selectors.home_selectors import HomeSelector
 from website_contents.services.home_service import HomeService
 
 
-class HomeListCreateAPIView(APIView):
+class websiteHomeListApiView(APIView):
+    pass
+
+class HomeListCreateAPIView(BaseApiView):
     """
     GET  -> list all Home records (active filter optional)
     POST -> create a new Home record
@@ -50,7 +53,7 @@ class HomeListCreateAPIView(APIView):
             return ApiResponse.internal_server_error(error=e)
 
 
-class HomeDetailAPIView(APIView):
+class HomeDetailAPIView(BaseApiView):
     """
     GET    -> retrieve one Home
     PUT    -> full update
@@ -120,7 +123,7 @@ class HomeDetailAPIView(APIView):
                     status_code=status.HTTP_404_NOT_FOUND,
                 )
 
-            HomeService.soft_delete_home(instance, request.user)
+            HomeService.soft_delete_home(instance)
             return ApiResponse.success_response(
                 message="Home deleted successfully",
                 data=None,

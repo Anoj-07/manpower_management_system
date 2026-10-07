@@ -19,9 +19,7 @@ class HomeService:
         return serializer.save()
 
     @staticmethod
-    def soft_delete_home(instance, user):
+    def soft_delete_home(instance):
         instance.is_delete = True
-        instance.updated_at = timezone.now()
-        instance.updated_by = user
-        instance.save(update_fields=['is_delete', 'updated_at', 'updated_by'])
+        instance.save(update_fields=['is_delete',])
         return instance
