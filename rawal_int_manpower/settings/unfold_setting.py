@@ -18,9 +18,8 @@ UNFOLD = {
     "SHOW_VIEW_ON_SITE": False,
     "BORDER_RADIUS": "8px",
     "DASHBOARD_CALLBACK": "apps.config.dashboard.dashboard_callback",
-  
     # Colors: one primary + neutral base
-        "STYLES": [
+    "STYLES": [
         lambda request: static("css/admin.css"),
     ],
     "COLORS": {

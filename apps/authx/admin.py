@@ -13,6 +13,7 @@ from apps.authx.models import User
 # Replace Django's default Group admin with the Unfold-styled one
 admin.site.unregister(Group)
 
+
 @admin.register(Permission)
 class PermissionAdmin(ModelAdmin):
     """Needed so Group.permissions can use the autocomplete dropdown."""

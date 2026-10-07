@@ -7,7 +7,6 @@ from apps.records.models import ClientModel
 
 @admin.register(ClientModel)
 class ClientModelAdmin(AuditAdminMixin, RowActionsMixin, ModelAdmin):
-
     # -------------------------
     # List page
     # -------------------------

@@ -5,15 +5,22 @@ from apps.address_book.api.serializers.serializer_company import (
     CompanyReadOnlySerializer,
     CompanySerializer,
 )
+from apps.config.common.pagination import paginate_response
+from apps.records.models.company_jobs_model import CompanyJob
+from apps.config.common.exception import CustomAPIException
 
 
 class CompanyApiView(BaseApiView):
     def get(self, request):
         try:
-            qs = Company.objects.select_related("country").filter(is_delete=False)
-            serializer = CompanyReadOnlySerializer(qs, many=True)
-            return ApiResponse.success_response(
-                data=serializer.data,
+            search = request.query_params.get("search")
+            qs = Company.objects.select_related("country").filter(is_delete=False).order_by('-created_at')
+
+            if search:
+                qs = qs.filter(name__icontains=search)
+
+            return paginate_response(
+                request=request, queryset=qs, serializer_class=CompanyReadOnlySerializer
             )
 
         except Exception as exc:
@@ -73,9 +80,20 @@ class CompanyDetailApiView(BaseApiView):
     def delete(self, request, pk):
         try:
             qs = Company.objects.filter(is_delete=False, reference_id=pk).first()
+            company_job = CompanyJob.objects.filter(company=qs, is_delete=False)
+            if company_job:
+                raise CustomAPIException(
+                    "This company Used in Company Job! Cannot be delete"
+                )
+
             qs.is_delete = True
             qs.save()
             return ApiResponse.success_response(message="Company deleted Successfully")
+
+        except CustomAPIException as exc:
+            return ApiResponse.error_response(
+                message="This company Used in Company Job! Cannot be delete"
+            )
 
         except Exception as exc:
             return ApiResponse.internal_server_error(error=str(exc))

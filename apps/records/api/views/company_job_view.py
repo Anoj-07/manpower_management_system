@@ -1,4 +1,5 @@
 from decimal import Decimal
+from django.db.models import Q
 from django.db.models import Avg, Max, Min
 from apps.config.common.permission import BaseApiView
 from apps.config.common.response import ApiResponse
@@ -21,7 +22,11 @@ class CompanyJobApiView(BaseApiView):
                 .order_by("-created_at")
             )
             if search:
-                qs = qs.filter(job_title__icontains=search)
+                qs = qs.filter(
+                    Q(job_title__icontains=search)
+                    | Q(company__country__name__icontains=search)
+                    | Q(company__name__icontains=search)
+                )
 
             stats = qs.aggregate(
                 average_salary=Avg("salary"),

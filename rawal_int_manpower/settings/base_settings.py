@@ -48,9 +48,11 @@ CORE_APPS = [
     "apps.records.apps.RecordsConfig",
     "apps.config.apps.ConfigConfig",
     "apps.address_book.apps.AddressBookConfig",
+    "website_contents",
 ]
 
 THIRD_PARTY_APPS = [
+    "corsheaders",
     "rest_framework",
 ]
 
@@ -59,6 +61,7 @@ INSTALLED_APPS = DJANGO_APPS + CORE_APPS + THIRD_PARTY_APPS
 AUTH_USER_MODEL = "authx.User"
 
 MIDDLEWARE = [
+    "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -67,7 +70,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
-
+CORS_ALLOWED_ORIGINS = ["http://localhost:3000", "http://localhost:5173"]
 ROOT_URLCONF = "rawal_int_manpower.urls"
 
 TEMPLATES = [
