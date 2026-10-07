@@ -6,7 +6,7 @@ class About(CommonBase):
     title = models.CharField(max_length=200, null=False)
     subtitle = models.CharField(max_length=300, null=True)
     content = models.TextField(null=False)
-    image = models.ImageField(upload_to='about/', null=True, blank=True)
+    image = models.ImageField(upload_to='media/about/', null=True, blank=True)
     order = models.PositiveIntegerField(default=0)
 
     class Meta:

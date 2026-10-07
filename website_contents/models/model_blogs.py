@@ -14,7 +14,7 @@ class Blog(CommonBase):
     author = models.CharField(max_length=150, null=False)
     category = models.CharField(max_length=100, null=True)
     tags = models.CharField(max_length=300, null=True, help_text="Comma separated tags")
-    featured_image = models.ImageField(upload_to='blogs/', null=True, blank=True)
+    featured_image = models.ImageField(upload_to='media/blogs/', null=True, blank=True)
     excerpt = models.CharField(max_length=400, null=True)
     content = models.TextField(null=False)
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='draft')

@@ -4,7 +4,7 @@ from apps.config.models.common_models import CommonBase
 class Home(CommonBase):
     title = models.CharField(max_length=200, null=False)
     subtitle = models.CharField(max_length=300, null=True)
-    hero_image = models.ImageField(upload_to='home/', null=True, blank=True)
+    hero_image = models.ImageField(upload_to='media/home/', null=True, blank=True)
     description = models.TextField(null=True)
     cta_text = models.CharField(max_length=100, null=True, help_text="Call to action button text")
     cta_link = models.URLField(null=True, blank=True)

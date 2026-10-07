@@ -7,7 +7,7 @@ class Service(CommonBase):
     short_description = models.CharField(max_length=300, null=False)
     description = models.TextField(null=False)
     icon = models.CharField(max_length=100, null=True, help_text="e.g. FontAwesome icon class")
-    image = models.ImageField(upload_to='services/', null=True, blank=True)
+    image = models.ImageField(upload_to='media/services/', null=True, blank=True)
     price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     is_active = models.BooleanField(default=True)
     order = models.PositiveIntegerField(default=0)
