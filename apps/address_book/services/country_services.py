@@ -1,7 +1,7 @@
 from apps.address_book.models.model_country import Country
 
-class CountryService:
 
+class CountryService:
     @staticmethod
     def create_country(serializer):
         """
@@ -10,6 +10,5 @@ class CountryService:
         """
         if serializer.is_valid():
             instance = serializer.save()
-            
+
         return instance
-    

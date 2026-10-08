@@ -4,18 +4,19 @@ from rest_framework import serializers
 from website_contents.models import Home
 from apps.config.common.user import user
 
+
 # ----------------------- WRITE SERIALIZER -----------------------
 class HomeWriteSerializer(serializers.ModelSerializer):
     class Meta:
         model = Home
         fields = (
-            'title',
-            'subtitle',
-            'hero_image',
-            'description',
-            'cta_text',
-            'cta_link',
-            'is_active',
+            "title",
+            "subtitle",
+            "hero_image",
+            "description",
+            "cta_text",
+            "cta_link",
+            "is_active",
         )
 
     def validate_title(self, value):
@@ -24,7 +25,7 @@ class HomeWriteSerializer(serializers.ModelSerializer):
         return value.strip()
 
     def validate(self, attrs):
-        request = self.context.get('request')
+        request = self.context.get("request")
 
         # CREATE
         if self.instance is None:
@@ -44,13 +45,13 @@ class HomeReadSerializer(serializers.ModelSerializer):
     class Meta:
         model = Home
         fields = (
-            'reference_id',
-            'title',
-            'subtitle',
-            'hero_image',
-            'description',
-            'cta_text',
-            'cta_link',
-            'is_active',
+            "reference_id",
+            "title",
+            "subtitle",
+            "hero_image",
+            "description",
+            "cta_text",
+            "cta_link",
+            "is_active",
         )
         read_only_fields = fields

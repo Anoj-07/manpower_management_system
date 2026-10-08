@@ -14,7 +14,11 @@ class CompanyApiView(BaseApiView):
     def get(self, request):
         try:
             search = request.query_params.get("search")
-            qs = Company.objects.select_related("country").filter(is_delete=False).order_by('-created_at')
+            qs = (
+                Company.objects.select_related("country")
+                .filter(is_delete=False)
+                .order_by("-created_at")
+            )
 
             if search:
                 qs = qs.filter(name__icontains=search)

@@ -1,7 +1,7 @@
 from django.utils import timezone
 
-class HomeService:
 
+class HomeService:
     @staticmethod
     def create_home(serializer):
         """
@@ -21,5 +21,9 @@ class HomeService:
     @staticmethod
     def soft_delete_home(instance):
         instance.is_delete = True
-        instance.save(update_fields=['is_delete',])
+        instance.save(
+            update_fields=[
+                "is_delete",
+            ]
+        )
         return instance

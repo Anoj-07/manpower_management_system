@@ -10,5 +10,7 @@ urlpatterns = [
         view_company.CompanyDetailApiView.as_view(),
         name="company-get-update-delete-by-id",
     ),
-    path('countries/', view_country.CountryListApiView.as_view(), name='list-countries')
+    path(
+        "countries/", view_country.CountryListApiView.as_view(), name="list-countries"
+    ),
 ]

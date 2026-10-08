@@ -4,30 +4,29 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('website_contents', '0001_initial'),
+        ("website_contents", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='about',
-            name='image',
-            field=models.ImageField(blank=True, null=True, upload_to='media/about/'),
+            model_name="about",
+            name="image",
+            field=models.ImageField(blank=True, null=True, upload_to="media/about/"),
         ),
         migrations.AlterField(
-            model_name='blog',
-            name='featured_image',
-            field=models.ImageField(blank=True, null=True, upload_to='media/blogs/'),
+            model_name="blog",
+            name="featured_image",
+            field=models.ImageField(blank=True, null=True, upload_to="media/blogs/"),
         ),
         migrations.AlterField(
-            model_name='home',
-            name='hero_image',
-            field=models.ImageField(blank=True, null=True, upload_to='media/home/'),
+            model_name="home",
+            name="hero_image",
+            field=models.ImageField(blank=True, null=True, upload_to="media/home/"),
         ),
         migrations.AlterField(
-            model_name='service',
-            name='image',
-            field=models.ImageField(blank=True, null=True, upload_to='media/services/'),
+            model_name="service",
+            name="image",
+            field=models.ImageField(blank=True, null=True, upload_to="media/services/"),
         ),
     ]

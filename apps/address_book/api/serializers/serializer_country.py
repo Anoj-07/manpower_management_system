@@ -6,10 +6,10 @@ class CountrySerializer(serializers.ModelSerializer):
     class Meta:
         model = Country
         fields = [
-            'reference_id',
-            'name',
-            'iso_code',
-            'dial_code',
-            'phone_regex',
+            "reference_id",
+            "name",
+            "iso_code",
+            "dial_code",
+            "phone_regex",
         ]
         read_only_fields = fields
