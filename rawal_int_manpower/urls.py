@@ -22,9 +22,7 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path("management-portal/staff-records/", admin.site.urls),
-
     path("v1/api/apps/", include("apps.urls")),
-
     path("v1/api/websites/", include("website_contents.urls")),
 ]
 

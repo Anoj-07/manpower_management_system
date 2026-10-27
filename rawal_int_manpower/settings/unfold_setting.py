@@ -123,7 +123,7 @@ UNFOLD = {
                     {
                         "title": _("Employee Records"),
                         "icon": "badge",
-                        "link": "#",  # TODO: replace with reverse_lazy("admin:<app>_<model>_changelist")
+                        "link": reverse_lazy("admin:records_employeerecords_changelist"),
                     },
                 ],
             },
@@ -136,6 +136,38 @@ UNFOLD = {
                         "title": _("Reports"),
                         "icon": "analytics",
                         "link": "#",  # TODO: replace with your report page URL
+                    },
+                ],
+            },
+            {
+                "title": _("Website Content"),
+                "separator": True,
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": _("Home Section"),
+                        "icon": "home",
+                        "link": '#',
+                    },
+                    {
+                        "title": _("About Section"),
+                        "icon": "info",
+                        "link": '#',
+                    },
+                    {
+                        "title": _("Service Section"),
+                        "icon": "design_services",
+                        "link": '#',
+                    },
+                    {
+                        "title": _("Blogs"),
+                        "icon": "article",
+                        "link": '#',
+                    },
+                    {
+                        "title": _("Contact"),
+                        "icon": "contact_mail",
+                        "link": '#',
                     },
                 ],
             },

@@ -38,7 +38,6 @@ class AboutWriteSerializer(serializers.ModelSerializer):
 
 
 class AboutReadSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = About
         fields = (

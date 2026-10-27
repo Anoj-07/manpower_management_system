@@ -55,7 +55,9 @@ class AboutDetailApiView(BaseApiView):
         try:
             qs = AboutSelector.get_about_ref_id(ref_id)
             serializer = AboutReadSerializer(qs, context={"request": request})
-            return ApiResponse.success_response(data=serializer.data,)
+            return ApiResponse.success_response(
+                data=serializer.data,
+            )
 
         except Exception as exc:
             return ApiResponse.internal_server_error(error=exc)
@@ -72,7 +74,8 @@ class AboutDetailApiView(BaseApiView):
                     instance, context={"request": request}
                 )
                 return ApiResponse.success_response(
-                    data=read_serializer.data, message="About Section Update Successfull"
+                    data=read_serializer.data,
+                    message="About Section Update Successfull",
                 )
 
             return ApiResponse.error_response(error=serializer.errors)
