@@ -43,6 +43,7 @@ DJANGO_APPS = [
 ]
 
 CORE_APPS = [
+    "theme", 
     "apps",
     "apps.authx.apps.AuthxConfig",
     "apps.records.apps.RecordsConfig",
@@ -54,6 +55,7 @@ CORE_APPS = [
 THIRD_PARTY_APPS = [
     "corsheaders",
     "rest_framework",
+    "tailwind",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + CORE_APPS + THIRD_PARTY_APPS
@@ -73,6 +75,7 @@ MIDDLEWARE = [
 CORS_ALLOWED_ORIGINS = ["http://localhost:3000", "http://localhost:5173"]
 ROOT_URLCONF = "rawal_int_manpower.urls"
 
+TAILWIND_APP_NAME = "theme"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",

@@ -152,7 +152,7 @@ UNFOLD = {
                     {
                         "title": _("About Section"),
                         "icon": "info",
-                        "link": '#',
+                        "link": reverse_lazy("admin:website_contents_about_changelist"),
                     },
                     {
                         "title": _("Service Section"),
