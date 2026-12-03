@@ -8,6 +8,7 @@ It includes a RESTful API backend, a customized Django administration portal, an
 
 The application follows a modular Django architecture, separating data models, serializers, API views, selectors, services, and administrative configurations.
 
+![Company Management](Screenshot%20from%202026-12-03%2011-46-15.png)
 ## Features
 
 ### 1. Authentication & User Management
